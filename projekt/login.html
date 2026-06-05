@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anmeldung</title>
+
+    <link rel="stylesheet" href="styles/login.css">
+
+    <link rel="icon" href="images/favicon.ico">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="anmelde1">
+        <div class="Anmeldung">
+            <h1>Der Anmelde Formular</h1>
+
+                    <input type="radio" name="tab" id="login" checked>
+                    <input type="radio" name="tab" id="register">
+
+                    <div class="tabs">
+                        <label for="login">Login</label>
+                        <label for="register">Registrieren</label>
+                    </div>
+
+                    <form class="form login-form" action="index.html"> 
+
+                    <label>Benutzername</label> 
+                    <input type="text" name="username" required> 
+        
+                    <label>Passwort</label>
+                    <input type="password" name="password" pattern="(?=.*[A-Za-z])(?=.*\d).{8,}" title="Mindestens 8 Zeichen, 1 Buchstabe und 1 Zahl" required>
+
+                <button type="submit">Login</button>
+            </form>
+
+    
+            <form class="form register-form" action="index.html"> 
+
+                <label>Benutzername</label> 
+                <input type="text" name="username" required> 
+        
+                <label>Passwort</label>
+                <input type="password" name="password" required>
+
+                <label>Geschlecht</label>
+                <select name="gender" required> 
+                    <option value="">Bitte wählen</option>
+                    <option value="male">Männlich</option>
+                    <option value="female">Weiblich</option>
+                    <option value="other">Andere</option>
+                </select>
+
+        <div class="checkbox">
+                    <input type="checkbox" name="subscribe" required>
+                    <label>Ich stimme der AGB zu</label>
+                </div>
+
+                <label>Menge</label>
+                <input type="number" name="quantity" min="1" max="10" required>
+
+                <button type="submit">Registrieren</button>
+            </form>
+        </div>
+        </div>
+</div>
+</body>
+</html>

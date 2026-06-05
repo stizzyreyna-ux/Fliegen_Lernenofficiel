@@ -1,0 +1,108 @@
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Oswald", sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(
+        135deg,
+        rgb(37, 63, 99),
+        rgb(192, 223, 244)
+    );
+
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.impressum-container {
+    width: min(90%, 1000px);
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 25px;
+    padding: 40px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+    color: white;
+}
+
+.impressum-container h1 {
+    text-align: center;
+    font-size: 3rem;
+    margin-bottom: 40px;
+    color: #4FC3F7;
+    text-shadow:
+        0 0 10px #4FC3F7,
+        0 0 20px #4FC3F7;
+}
+
+.impressum-section {
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    transition: 0.3s;
+}
+
+.impressum-section:hover {
+    transform: translateY(-3px);
+    background: rgba(255,255,255,0.08);
+}
+
+.impressum-section h2,
+.impressum-section h3 {
+    color: #4FC3F7;
+    margin-bottom: 10px;
+}
+
+.impressum-section p {
+    color: rgba(255,255,255,0.9);
+    line-height: 1.8;
+}
+
+.impressum-section a {
+    color: #4FC3F7;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.impressum-section a:hover {
+    color: white;
+    text-shadow:
+        0 0 5px #4FC3F7,
+        0 0 10px #4FC3F7;
+}
+
+.impressum-footer {
+    margin-top: 30px;
+    text-align: center;
+    color: rgba(255,255,255,0.6);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 20px;
+}
+
+.impressum-footer a {
+    color: #4FC3F7;
+}
+
+@media (max-width: 768px) {
+
+    .impressum-container {
+        padding: 25px;
+    }
+
+    .impressum-container h1 {
+        font-size: 2rem;
+    }
+
+    .impressum-section {
+        padding: 15px;
+    }
+}

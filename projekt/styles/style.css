@@ -1,0 +1,1165 @@
+body{
+  font-family: "Oswald", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 22px;
+  font-style: normal;               /** Font **/
+  width: 100%;                 /**Größen schreibe ich nicht Jedes mal wieder auf**/
+  margin: 0;
+  min-height: 100vh;
+  background-repeat: no-repeat;  /**Damit das Hintergrundbild sich nicht wiederholt**/
+  scroll-behavior: smooth;    /**das es sich smooth anfühlt beim scrolen**/
+  display: flex;
+  flex-direction: column;
+  background-image: url(/images/Golden\ hour\ clouds\ and\ sky.png);
+  background-size: cover;       /**Das der Hintergrund den gesamten bildschirm einnihmt**/
+  background-position: center;  
+  
+}
+
+
+.Ueberschriftsleiste{
+  background-color: rgba(95, 93, 93, 0.466);
+  border:2px solid rgba(95, 93, 93, 0.726);  
+  margin:0;
+}
+
+
+
+
+.navbar {
+  position: fixed;          /** Das Element schwebt unabhängig von den anderen Elementen auf der Seite. **/
+  top: 20px;
+  left: 53%;
+  transform: translateX(-50%);
+  width: 90%;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 25px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);                    
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  z-index: 1000;                                       /**Entschedet welches element vorne oder hinten. ist ich habe 1000 gewählt sodas sie immer vorne bleibt **/
+  transition: top 0.7s ease;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 40px;
+  color: #4FC3F7;
+  text-shadow:
+    0 0 10px #3496c4,
+    0 0 20px #4FC3F7;
+}
+
+.logo:hover{              /**Hover ist wenn man rüber geht**/
+  cursor: pointer;
+}
+
+.ico{
+  padding-top: 10px;
+  padding-left: 0px;
+}
+
+.menu a {                        /** Das a ist für alle links im .menu **/
+  color: rgb(0, 0, 0);
+  text-decoration: none;
+  margin-left: 25px;
+  position: relative;
+  font-size: larger;
+  font-weight: bold;
+}
+
+    
+.menu a::after {       /** Das ist für die Lien di unten angezeigt werden bei rüber gehen von dem link in der navbar **/
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0;
+  height: 2px;
+  background: rgba(37, 63, 99);
+  transition: 0.7s;
+}
+
+.menu a:hover::after {
+  width: 100%;
+}
+
+.Banner {
+  width: 100%;
+  height: 1000px;
+  background-image: url(/images/627872.jpg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+}
+
+
+.Banner-content{
+  padding: 40px;
+  max-width: 500px;
+  margin-left: 40px;
+  color:rgba(37, 63, 99);
+  background: rgba(255, 255, 255, 0.1); 
+  backdrop-filter: blur(5px);         
+  -webkit-backdrop-filter: blur(0px);             /** Glass efekt **/
+  border-radius: 15px;
+  border: 1px solid rgba(82, 81, 81, 0.2);
+}
+
+.Banner h1 {      /** Für alle h1 blöcke im .Banner **/
+  margin: 0 0 10px;
+  font-size: 36px;
+}
+
+.Banner p {           /** Für alle p blöcke im .Banner **/
+  margin: 0 0 20px;
+}
+
+
+.btn {
+  background: linear-gradient(45deg, rgba(37, 63, 99), rgba(192, 223, 244));      /** Der cole farbverlauf **/
+  color: black;
+  border: 2px solid white;
+  border-radius: 12px;
+  padding: 12px 25px;
+  cursor: pointer;
+  transition: all 0.6s ease;
+}
+
+
+.btn:hover {
+  background: transparent;
+  color: rgb(0, 0, 0);
+  border-radius: 25px;
+  transform: scale(0.95);
+  box-shadow: 0 0 15px rgba(255,255,255,0.6);
+}
+
+/** Von Hier bis nächsetn komentar unten ----  ist das ein gescheiterter versuch den ich irgendwan hoffentlich schafen werde**/
+
+.btn:active {                   /** Es wird angeklickt **/
+  transform: scale(0.9); 
+}
+
+
+.btn.loading {
+  pointer-events: none;
+}
+
+.btn.loading::after {
+  content: "";
+  width: 15px;
+  height: 15px;
+  margin-left: 10px;
+  border: 2px solid white;
+  border-top: 2px solid transparent;
+  border-radius: 50%;
+  display: inline-block;
+  animation: spin 0.8s linear infinite;
+} 
+
+/*---------------------------------------------*/
+
+.burger {
+  position: fixed;
+  top: 15px;
+  left: 25px;
+  font-size: 40px;
+  cursor: pointer;
+  z-index: 1001;                     /** Hier wieder 1001 damit der zeichen auch über der navbar geht **/
+  color: #4FC3F7;
+  text-shadow:
+    0 0 10px #4FC3F7,
+    0 0 20px #4FC3F7;
+    transition: all 0.6s ease;
+}
+
+.burger:hover {
+  transform: scale(1.50);
+}
+
+
+  
+.sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: -250px;
+  width: 250px;
+  height: 100%;
+  background: rgba(35, 62, 96);
+  color: white;
+  padding-top: 80px;
+  transition: 0.3s;
+  z-index: 1000;
+  overflow-y: auto; 
+  
+}
+
+.sidebar.active {   /** wenn sie angeklickt wird erscheint die siddebar **/
+  left: 0;
+}
+
+.sidebar a {                 /** alle links der sidebar **/
+  display: block;
+  padding: 7px;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.sidebar a:hover {
+  background: #aaf9ffc4;
+  border-radius: 15px;
+  transition: all 0.6s ease;
+}
+
+  
+.dropdown-btn {      
+  width: 100%;
+  padding: 10px;
+  background: none;
+  border: none;
+  color: white;
+  text-align: left;
+  cursor: pointer;
+  font-size: 13px;
+  border-radius: 8px;
+}
+
+.dropdown-btn:hover {
+  background: #95f8ffb4;
+  border-radius: 15px;
+  transition: all 0.5s ease;
+}
+
+  
+.dropdown-container {
+  max-height: 0;
+  overflow: hidden;
+  transition: 0.3s ease;
+  background-color: rgba(35, 62, 96);;
+  list-style: none;
+  padding-left: 20px;
+  margin: 0;
+}
+
+
+.dropdown-container li a {    /** für alle elemente li und a aus der dropdown liste **/
+  padding: 10px;
+  display: block;
+  color: white;
+  text-decoration: none;
+  position: static;
+  font-size: 10px;
+}
+
+
+.secret-player {            /** ein versteckter audi player den man finden muss ( aber nicht im code nach gucken) **/
+  position: fixed;
+  bottom: 15px;
+  right: 15px;
+  width: 50px;
+  height: 50px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  transition: all 0.4s ease;
+  opacity: 0.25;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.secret-player:hover {
+  width: 320px;
+  height: 100px;
+  border-radius: 20px;
+  opacity: 1;
+}
+
+.secret-title {
+  font-size: 24px;
+  transition: opacity 0.3s;
+  color: #2a373d;
+  font-size: 24px;
+  text-shadow:                             /** glow efekt **/
+    0 0 5px #4FC3F7,
+    0 0 10px #4FC3F7,
+    0 0 20px #4FC3F7;
+}
+
+.secret-player:hover 
+.secret-title {
+  opacity: 0;
+}
+
+.secret-player audio {
+  width: 260px;
+  opacity: 0;
+  position: absolute;
+  transition: 0.3s;
+}
+
+.secret-player:hover audio {
+  opacity: 1;
+}
+
+  
+.content1 {
+  transition: 0.3s;
+}
+
+.content1.shift {
+   margin-left: 250px;
+}
+
+section {
+  height: auto;
+  padding-top: 50px; 
+}
+
+  
+.highlight {
+  animation: flash 1s;
+}
+
+@keyframes flash {                  /** wenn man was in der side bar anclickt wird das makiert **/
+  0% { background: yellow; }
+  100% { background: transparent; }
+}
+
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4); 
+  display: none;
+  z-index: 999;
+}
+
+.overlay.active {
+  display:block;
+}
+
+
+.wrapper {
+  transition: 0.6s ease;
+}
+
+.wrapper.shift {
+  transform: translateX(250px);
+}
+
+
+
+/*--------------------------------------------------*/
+
+
+.content1{
+  display: flow-root;
+  position: relative;
+}
+
+.content{
+  display: flow-root;
+  position: relative;
+  padding-left: 150px;
+}
+
+
+.rund{
+  background:rgba(255, 255, 255, 0.212);;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  flex-wrap: wrap;
+  overflow: visible;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+
+.card:hover {
+  font-size: 16px;
+  z-index: 10;
+  cursor: pointer;
+  flex: 1 1 350px;
+  font-size: 37px;
+  transform: translateY(-5px) scale(0.80);
+}
+
+
+
+
+
+.wrapper1 {
+  width: 80%;
+  margin: 0 auto;
+  padding: 30px;
+  position: relative;
+}
+
+.wrapper0{
+  background:rgba(255, 255, 255, 0.1);;
+  margin: 0px;
+  padding: 0px;
+}
+
+
+
+
+.container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  flex-wrap: wrap;
+}
+
+
+.card {
+  padding: 20px;
+  margin-bottom: 15px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  cursor: pointer;
+  background:rgba(255, 255, 255, 0.1);; 
+  backdrop-filter: blur(10px); 
+  transition: all 1.2s ease;
+  flex: 1 1 300px;
+}
+
+
+
+.contenta{
+  background-color: rgb(255, 255, 255);
+  margin: 0;
+  padding: 30px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  padding: 20px;
+  gap: 30px;
+  padding-left: 10em;
+  padding-right: 10em;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  background:rgba(255, 255, 255, 0.1);; 
+  backdrop-filter: blur(10px);         
+  -webkit-backdrop-filter: blur(0px);
+}
+
+
+
+.wegzupilot {
+  min-height: 1150px;
+  background:rgba(255, 255, 255, 0.1);; 
+}
+
+.a1,
+.a2,
+.a3,
+.a4,
+.a5,
+.a6{
+  max-width: 400px;
+  min-width: 300px;
+  padding: 20px;
+  background-color: rgb(255, 255, 255);
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  background:rgba(255, 255, 255, 0.1);; 
+  backdrop-filter: blur(10px);         
+  -webkit-backdrop-filter: blur(0px);
+  transition: all 1.2s ease;
+}
+
+
+.a1:hover{
+  transform: translateY(-5px) scale(1.05);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.a2:hover{
+  transform: translateY(-5px) scale(1.05);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.a3:hover{
+  transform: translateY(-5px) scale(1.05);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.a4:hover{
+  transform: translateY(-5px) scale(1.05);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.a5:hover{
+  transform: translateY(-5px) scale(1.05);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.a6:hover{
+  transform: translateY(-5px) scale(1.05);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.video1 {
+  width: 80%;
+  margin: 0 auto;
+  padding: 20px;
+  border-radius: 20px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+}
+
+.video{
+  position: relative;
+  display: block;
+  margin: 0;
+  background:rgba(255, 255, 255, 0.1);; 
+  padding: 10em;
+}
+
+.avid {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 20px;
+}
+
+.vidüber{
+  padding: 5em;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  cursor: pointer;
+  background:rgba(255, 255, 255, 0.1);; 
+}
+
+.philsib{
+  background:rgba(255, 255, 255, 0.1);;
+}
+
+.Ueberschrift{
+  margin: 0;
+  padding-bottom: 100px;
+  padding-top: 40px;
+  position: relative;
+  background:rgba(255, 255, 255, 0.1);;
+}
+
+
+table {
+  width: 100%;
+  border-collapse: separate;                /** die sachen stehen direkt neben ein ander **/
+  border-spacing: 0;                        /** der abstand zwischen den sachen **/
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow:
+    0 8px 30px rgba(0,0,0,0.25);
+}
+
+th {
+  background: rgba(79,195,247,0.15);
+  color: #4FC3F7;
+  font-size: 1.1rem;
+  padding: 18px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+td {
+  color: white;
+  padding: 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+tr:last-child td {          /** wählt nur die letze spalte oder wie das heißt **/ 
+  border-bottom: none;
+}
+
+tr {
+  transition: 0.3s;
+}
+
+tr:hover {
+  background: rgba(255,255,255,0.06);
+}
+
+
+.derteam{
+  background-color: rgba(127, 255, 212, 0);
+  color: #000000;
+  justify-content: center;
+  height: auto;
+}
+
+input, button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 0.5rem;
+}
+
+
+.buttonski {
+  padding: 10px 20px;
+  background: linear-gradient(45deg, rgba(37, 63, 99), rgba(192, 223, 244));
+  border: none;
+  border-radius: 20px;
+  color: rgb(255, 255, 255);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+footer {
+  width: 100%;
+  margin-top: auto; 
+}
+
+.imprs {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+  padding: 60px 20px;
+  padding-top: 0px;
+  margin-top: 0cm;
+  background: linear-gradient(45deg, rgba(37, 63, 99), rgba(192, 223, 244));
+  backdrop-filter: blur(8px);
+}
+
+.Uhrheberecht {
+  display: flex;
+  gap: clamp(20px, 8vw, 150px);
+  justify-content: center;
+  align-items: center;
+  padding-top: 0px;
+  flex-wrap: wrap;
+}
+
+
+.Uhrheberecht a:hover {
+  color: #c0dff4;
+  transform: scale(2.67);
+}
+
+.Uhrheberecht a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0%;
+  height: 2px;
+  background: #c0dff4;
+  transition: 0.3s;
+}
+
+.Uhrheberecht a:hover::after {
+  width: 100%;
+}
+
+.Uhrheberecht a:hover {
+  color: #c0dff4;
+}
+
+.Uhrheberecht a {
+  color: white;
+  text-decoration: none;
+  font-size: 1.3rem;
+  font-weight: bold;
+  position: relative;
+  transition: 0.3s;
+  padding-top: 0px;
+  margin-top: 0px;
+}
+
+
+
+.Mark{
+  width: 300px;
+  padding: 20px;
+  margin-bottom: 15px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  cursor: ointer;
+  background:rgba(255, 255, 255, 0.1);; 
+  backdrop-filter: blur(10px); 
+  transition: all 0.3s ease;
+  flex: 1 1 300px;
+}
+
+.Mark:hover {
+  transform: translateY(-5px) scale(1.05);
+  transition: 0.5s;
+  font-size: 20px;
+  z-index: 10;
+  cursor: pointer;
+  flex: 1 1 350px;
+}
+
+.Hans{
+  width: 300px;
+  padding: 20px;
+  margin-bottom: 15px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  cursor: pointer;
+  background:rgba(255, 255, 255, 0.1);; 
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  flex: 1 1 300px;
+}
+
+.Hans:hover {
+  transform: translateY(-5px) scale(1.05);
+  transition: 0.5s;
+  font-size: 20px;
+  z-index: 10;
+  cursor: pointer;
+  flex: 1 1 350px;
+}
+
+.team-container {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+}
+
+
+#DASTEAM{
+  min-height: 500px;
+  height: auto;
+}
+
+.h22{
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  padding-bottom: 30px;
+  color: #4FC3F7;
+  text-shadow:
+    0 0 5px #4FC3F7,
+    0 0 10px #4FC3F7;
+  font-size: 60px;
+}
+
+.PHILIP{
+  padding-bottom: 100px;
+  padding-top: 40px;
+  position: relative;
+}
+
+.skin{
+  margin-bottom: 15px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  cursor: pointer;
+  background:rgba(255, 255, 255, 0.1);; 
+  backdrop-filter: blur(10px); 
+  transition: all 0.3s ease;
+  flex: 1 1 300px;
+}
+
+.wrapper1,
+.contenta,
+.video1,
+.vidüber,
+.team-container,
+.rund,
+.tabele,
+table,
+.skin {
+  width: 85%;
+  margin: 0 auto;
+  padding-left: 20px;
+  padding-right: 20px;
+  box-sizing: border-box;
+}
+
+
+.Ueberschrift,
+.letabe0,
+.philsib,
+.video,
+.derteam,
+.PHILIP,
+.wegzupilot {
+  width: 100%;
+  margin: 0 auto;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+ 
+@media (max-width: 1024px) {     /** verschiedene geräte **/
+
+  .wrapper1,
+  .Ueberschrift,
+  .video,
+  .tabele,
+  .rund,
+  .derteam,
+  .philsib,
+  .PHILIP,
+  .wegzupilot {
+    width: 85%;
+  }
+
+}
+
+
+@media (max-width: 768px) {
+
+  .wrapper1,
+  .Ueberschrift,
+  .video,
+  .philsib,
+  .rund
+  .tabele,
+  .derteam,
+  .PHILIP,
+  .wegzupilot {
+       width: 95%;
+  }
+
+  .contenta {
+    grid-template-columns: 1fr;
+  }
+
+  .team-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .navbar {
+    width: 95%;
+    padding: 0 10px;
+  }
+
+  .logo {
+    font-size: 25px;
+  }
+
+  .menu {
+    display: none;
+  }
+}
+
+
+.avid {
+  height: 100%;
+  width: 100%;
+  border-radius: 40px;
+}
+
+.team-container {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.Mark,
+.Hans {
+  width: 100%;
+  max-width: 350px;
+}
+
+.contenta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.skin img {
+  width: 100%;
+  max-width: 1000px;
+  height: auto;
+  display: block;
+  margin: auto;
+}
+
+table {
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+
+  .Uhrheberecht {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .wrapper1 {
+    width: 95%;
+    padding: 15px;
+  }
+
+}
+
+/*******************************************************/    /** Hier habe ich die sachen alleine gemacht also den coockie teil und musik teil aber da man java braucht das das funktioniert habe ich java mit chatgpt gemach er hat mir dann auch paar kleie änderung gemacht wie die classen(namen)**/
+
+.cookie-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 9998;
+  transition: all 0.4s ease;
+}
+
+.cookie-banner {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(90%, 750px);
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 25px;
+  padding: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  box-shadow:
+    0 10px 30px rgba(0,0,0,0.25);
+  z-index: 9999;
+  animation:  0.5s ease;
+  transition: all 0.4s ease;
+}
+
+.cookie-content h3 {
+  color: #4FC3F7;
+  margin-bottom: 10px;
+  text-shadow:
+    0 0 5px #4FC3F7,
+    0 0 10px #4FC3F7;
+}
+
+.cookie-content p {
+  color: white;
+  line-height: 1.6;
+}
+
+.cookie-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.cookie-btn {
+  padding: 12px 22px;
+  border-radius: 15px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.3s ease;
+}
+
+.accept {
+  background: #4FC3F7;
+  color: black;
+  border: none;
+}
+
+.accept:hover {
+  transform: scale(0.95);
+  border-radius: 20px;
+  box-shadow:
+    0 0 15px #4FC3F7;
+}
+
+.decline {
+  background: transparent;
+  color: white;
+   border: 1px solid rgba(255,255,255,0.3);
+}
+
+.decline:hover {
+  transform: scale(0.95);
+  border-radius: 20px;
+  color: #4FC3F7;
+  border-color: #4FC3F7;
+}
+
+.cookie-banner.hide {
+  opacity: 0;
+  transform: translateX(-50%) translateY(30px);
+  pointer-events: none;
+}
+
+.cookie-overlay.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes cookieFade {
+
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .cookie-banner {
+      flex-direction: column;
+      text-align: center;
+      width: 95%;
+    }
+
+    .cookie-buttons {
+      width: 100%;
+      justify-content: center;
+    }
+}
+
+
+/*********************************************************************/
+
+.music-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+}
+
+.music-box {
+  width: min(90%, 500px);
+  padding: 30px;
+  border-radius: 25px;
+  background: rgba(122, 217, 255, 0.13);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255,255,255,0.15);
+  text-align: center;
+  color: white;
+}
+
+.music-box h2 {
+  font-size: 50px;
+  color: #4FC3F7;
+  margin-bottom: 10px;
+  text-shadow:
+    0 0 5px #4FC3F7,
+    0 0 10px #4FC3F7;
+}
+
+.music-box p {
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+}
+
+.music-box small {
+  display: block;
+  opacity: 0.8;
+  margin-bottom: 25px;
+}
+
+.music-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.music-buttons button {
+  padding: 12px 24px;
+  border-radius: 15px;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.music-buttons button:hover {
+  transform: scale(0.95);
+}
+
+#musicYes:hover {
+  transform: scale(0.95);
+  border-radius: 20px;
+  box-shadow:
+    0 0 15px #4FC3F7;
+}
+
+#musicNo:hover {
+  transform: scale(0.95);
+  border-radius: 20px;
+  box-shadow:
+    0 0 15px #4FC3F7;
+}
+
+
+
+/**------------------------------------------------------**/
+.music-toggle {
+  position: fixed;
+  top: 85px; 
+  left: 25px;
+  width: 35px;
+  height: 35px;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  background: rgba(79,195,247,0.25);
+  backdrop-filter: blur(10px);
+  color: white;
+  font-size: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1001;
+  transition: all 0.6s ease;
+}
+
+.music-toggle:hover {
+  transform: scale(1.1);
+  box-shadow:
+    0 0 10px #4FC3F7,
+    0 0 20px #4FC3F7;
+}
+
+figcaption {
+  color: #000000;
+  text-decoration: underline;
+}
